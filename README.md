@@ -258,10 +258,5 @@ This system is not a certified maritime lifesaving device and must not replace a
 - [Semtech SX1278 product documentation](https://www.semtech.com/products/wireless-rf/lora-connect/sx1278)
 - [SSD1306 ESP-IDF component](https://components.espressif.com/components/k0i05/esp_ssd1306)
 
-## Project Team
-
-Department of Electronics and Telecommunication Engineering  
-Nutan College of Engineering and Research, Talegaon, Pune  
-Academic Year: 2026–2027
-
+## Project 
 Govind Bang
