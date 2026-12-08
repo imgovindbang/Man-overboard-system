@@ -23,7 +23,23 @@ The bridge validates incoming packets and activates an audible buzzer, a visual 
 - Register-level MPU6050 and SX1278 drivers using native ESP-IDF peripheral APIs.
 
 ## System Architecture
-<img width="247" height="421" alt="image" src="https://github.com/user-attachments/assets/c78ee90f-cba0-4fb0-9b2c-21354a1d8291" />
+```mermaid
+flowchart TD
+    subgraph W[Wearable transmitter]
+        A[MPU6050] -->|I2C| C[ESP32]
+        B[Water sensor] -->|ADC| C
+        C --> D[Fall and water verification]
+        D --> E[10-second confirmation]
+        E -->|SPI| F[SX1278 LoRa TX]
+    end
+    subgraph R[Bridge receiver]
+        G[SX1278 LoRa RX] -->|SPI| H[ESP32]
+        H -->|I2C| I[SSD1306 OLED]
+        H -->|GPIO 25| J[Buzzer driver]
+        H -->|GPIO 26| K[LED]
+    end
+    F -->|433 MHz LoRa| G
+```
 
 ## Hardware Requirements
 
@@ -248,11 +264,4 @@ Department of Electronics and Telecommunication Engineering
 Nutan College of Engineering and Research, Talegaon, Pune  
 Academic Year: 2026–2027
 
-| Team member |
-| --- |
-| Pratik Nirmal |
-| Govind Bang |
-| Niranjan Patil |
-| Sujit Indrale |
-
-Project Guide: Hanmant Gore
+Govind Bang
